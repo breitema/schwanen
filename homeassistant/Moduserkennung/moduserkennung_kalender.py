@@ -52,6 +52,13 @@ def event_currently_active(events, keyword):
     return False
 
 
+def gaststaette_geschlossen(events):
+    return any(
+        event_currently_active(events, keyword)
+        for keyword in ("gaststätte geschlossen", "gaststube geschlossen", "betriebsferien")
+    )
+
+
 def find_event(events, keyword, hours):
     """Sucht Termine mit Keyword innerhalb der nächsten X Stunden"""
     limit = now + timedelta(hours=hours)
@@ -92,7 +99,7 @@ def get_heizlast_vorschau():
     gast_heiz_events = get_calendar_events("calendar.heizkalender")
     gast_oeffnung_events = get_calendar_events("calendar.schwanen_offnungszeiten")
 
-    geschlossen = event_currently_active(gast_heiz_events, "gaststätte geschlossen")
+    geschlossen = gaststaette_geschlossen(gast_heiz_events)
     gast_events = gast_heiz_events if geschlossen else gast_heiz_events + gast_oeffnung_events
 
     saal_needed = event_currently_active(saal_events, "@saal") or find_event(saal_events, "@saal", 10)
@@ -148,7 +155,7 @@ def moduserkennung_raum(raum_config):
     # Gaststube-Spezialfall: Öffnungszeiten + Geschlossen-Check
     if raum_config.get('oeffnungs_events_entity'):
         oeffnungs_events = get_calendar_events(raum_config['oeffnungs_events_entity'])
-        geschlossen = event_currently_active(heiz_events, "gaststätte geschlossen")
+        geschlossen = gaststaette_geschlossen(heiz_events)
         events = heiz_events if geschlossen else heiz_events + oeffnungs_events
         keyword = raum_config['keyword']
     else:
