@@ -10,7 +10,7 @@ HEIZGESCHWINDIGKEIT_GASTSTUBE = 1.0 # °C pro Stunde
 HEIZKREISLAUF_ZEIT = {
     "saal": 45/60,      # 45 Minuten in Stunden
     "gaststube": 30/60, # 30 Minuten in Stunden
-    "beide": 60/60      # 1 Stunde
+    "beide": 120/60     # 2 Stunden
 }
 
 

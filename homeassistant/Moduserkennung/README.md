@@ -53,7 +53,7 @@ Die Gaststube ca. 1° pro Stunde
 Außerdem gibt es noch eine Phase, in der erst mal der Heizkreislauf aufgewärmt werden muss.
 Der ist wenn nur Saal geheizt werden muss ca. 45 Minuten. 
 Wenn nur Gaststube geheizt werden muss ca. 30 Minuten.
-Wenn beiden geheitz werden muss ca. 1h.
+Wenn beide geheizt werden müssen, dauert es ca. 2 Stunden.
 
 Funktionsgraph der stetigen Funktion:
 
