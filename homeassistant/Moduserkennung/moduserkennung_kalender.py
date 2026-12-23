@@ -5,7 +5,7 @@ from datetime import datetime, timedelta, timezone
 # =========================
 # KONSTANTEN
 # =========================
-HEIZGESCHWINDIGKEIT_SAAL = 1.0  # °C pro Stunde
+HEIZGESCHWINDIGKEIT_SAAL = 1.3  # °C pro Stunde
 HEIZGESCHWINDIGKEIT_GASTSTUBE = 1.0 # °C pro Stunde
 HEIZKREISLAUF_ZEIT = {
     "saal": 45/60,      # 45 Minuten in Stunden
@@ -123,7 +123,7 @@ def get_aussen_faktor(aussen_temp):
     20°C: 1.10 (-10% kürzere Zeit)
     """
     if aussen_temp >= 10:
-        return min(1.0 + (aussen_temp - 10) * 0.01, 1.10)  # Max +10%
+        return min(1.0 + (aussen_temp - 10) * 0.02, 1.10)  # Max +10%
     else:
         return max(0.88 + (aussen_temp / 10) * 0.06, 0.88)  # Min -12%
 
